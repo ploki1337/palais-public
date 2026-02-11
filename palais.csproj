@@ -1,0 +1,33 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+
+		<PublishAot>true</PublishAot>
+		<NativeLib>Shared</NativeLib>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+		<OptimizationPreference>Speed</OptimizationPreference>
+		<InvariantGlobalization>true</InvariantGlobalization>
+		<StackTraceSupport>false</StackTraceSupport>
+		<DebugType>none</DebugType>
+		<IlcGenerateStackTraceData>false</IlcGenerateStackTraceData>
+
+		<NoWarn>CS8981;CS0649;CA2255</NoWarn>
+		<PlatformTarget>x64</PlatformTarget>
+		
+		<UseWindowsForms>true</UseWindowsForms>
+		<TieredPGO>true</TieredPGO>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Include="Libs\MinHook.x64.dll" LogicalName="minhook" />
+		<EmbeddedResource Include="Libs\cimgui.dll" LogicalName="imgui" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="ImGui.NET" Version="1.91.6.1" />
+	</ItemGroup>
+</Project>
